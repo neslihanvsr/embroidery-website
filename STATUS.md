@@ -2,9 +2,9 @@
 
 ## Current Project State
 
-**Static Website v1.0 — Final Deployment & Validation**
+**Static Website v1.0 — Released**
 
-The core static website implementation is complete.
+The core static website implementation is complete, validated, and deployed.
 
 The project currently includes:
 
@@ -16,9 +16,11 @@ The project currently includes:
 * SEO foundation
 * Performance optimization
 * EN/TR localization
-* GitHub Pages deployment infrastructure
+* GitHub Pages deployment
 
-The project is currently in the **final deployment and production validation stage**.
+The project has completed the final deployment and production validation stage.
+
+**HoyThreads Static Website v1.0 has been released.**
 
 ---
 
@@ -106,6 +108,7 @@ The project is currently in the **final deployment and production validation sta
 * ✅ Branding asset integration
 * ✅ Broken image references resolved
 * ✅ Asset organization improved
+* ✅ Favicon implemented and verified across pages
 
 ---
 
@@ -167,214 +170,3 @@ content/
 └── locales/
     ├── en.json
     └── tr.json
-```
-
-The application uses a shared localization system rather than separate HTML pages for each language.
-
----
-
-# Phase 9 – Deployment & Final Validation
-
-## Current Phase
-
-**🔄 Phase 9 – Deployment & Final Validation**
-
-The GitHub Pages deployment infrastructure has been configured and deployment workflow runs are present.
-
-The remaining work is final production validation rather than initial deployment setup.
-
----
-
-## Milestone 9.1 – Deployment Verification
-
-* ✅ GitHub Pages deployment workflow configured
-* ✅ GitHub Actions deployment runs present
-* 🔄 Verify current production deployment
-* ⬜ Verify production URL
-* ⬜ Verify latest deployed version matches repository
-* ⬜ Verify deployment after latest localization changes
-
----
-
-## Milestone 9.2 – Functional Validation
-
-* ⬜ Test homepage
-* ⬜ Test product catalogue
-* ⬜ Test gallery
-* ⬜ Test gallery filtering
-* ⬜ Test gallery lightbox
-* ⬜ Test About page
-* ⬜ Test Custom Orders page
-* ⬜ Test Contact page
-* ⬜ Test 404 page
-* ⬜ Test navigation on every page
-* ⬜ Test all Shopier links
-* ⬜ Verify all images load correctly
-* ⬜ Verify browser console has no unexpected errors
-
----
-
-## Milestone 9.3 – Localization Validation
-
-* ⬜ Test English mode across all pages
-* ⬜ Test Turkish mode across all pages
-* ⬜ Test language switching
-* ⬜ Test language persistence after page reload
-* ⬜ Verify no untranslated visible UI strings remain
-* ⬜ Verify translated product content
-* ⬜ Verify translated gallery content
-* ⬜ Verify translated alt text where applicable
-* ⬜ Verify `<html lang>` updates correctly
-
----
-
-## Milestone 9.4 – Responsive Validation
-
-Test on:
-
-* ⬜ Mobile
-* ⬜ Tablet
-* ⬜ Desktop
-
-Verify:
-
-* ⬜ Navigation
-* ⬜ Hero section
-* ⬜ Product cards
-* ⬜ Gallery cards
-* ⬜ Gallery lightbox
-* ⬜ Buttons
-* ⬜ Footer
-* ⬜ Typography
-* ⬜ Images
-* ⬜ Language switcher
-
----
-
-## Milestone 9.5 – SEO & Accessibility Final Check
-
-* ⬜ Verify page titles
-* ⬜ Verify meta descriptions
-* ⬜ Verify Open Graph metadata
-* ⬜ Verify Twitter Card metadata
-* ⬜ Verify favicon
-* ⬜ Verify `robots.txt`
-* ⬜ Verify `sitemap.xml`
-* ⬜ Verify heading hierarchy
-* ⬜ Verify keyboard navigation
-* ⬜ Verify visible focus states
-* ⬜ Verify skip navigation
-* ⬜ Verify image alt text
-* ⬜ Check colour contrast
-* ⬜ Check interactive element accessibility
-
----
-
-## Milestone 9.6 – Final Release
-
-After all validation tasks are complete:
-
-* ⬜ Confirm no blocking issues remain
-* ⬜ Confirm production deployment
-* ⬜ Confirm EN/TR functionality
-* ⬜ Confirm Shopier links
-* ⬜ Confirm mobile/desktop behaviour
-* ⬜ Confirm SEO/accessibility checks
-* ⬜ Create final release commit
-* ⬜ Push final release to GitHub
-
-### Target
-
-**HoyThreads Static Website v1.0**
-
----
-
-# Future Phase – Backend / v2.0
-
-Backend development is **not part of the current release**.
-
-The current static architecture should remain in place until a clear business requirement justifies a backend.
-
-Potential future requirements include:
-
-* ⬜ Flask application
-* ⬜ Database
-* ⬜ Admin dashboard
-* ⬜ Product management
-* ⬜ Gallery management
-* ⬜ Category management
-* ⬜ Custom order management
-* ⬜ Contact form processing
-* ⬜ Authentication
-* ⬜ Image upload management
-* ⬜ Order/status tracking
-
-### Recommended Backend Migration Order
-
-1. Flask application skeleton
-2. Jinja2 template migration
-3. Shared `base.html`
-4. Static asset migration
-5. Existing JSON integration
-6. Database introduction
-7. Product/category/gallery models
-8. Admin authentication
-9. Admin dashboard
-10. Product and gallery management
-11. Custom order management
-12. Contact/message management
-13. Production backend deployment
-
-Backend migration should be incremental.
-
-The existing static website should remain the reference implementation during the migration.
-
----
-
-## Current Priority
-
-The current priority is:
-
-**Finish Phase 9 → Validate production website → Release Static Website v1.0**
-
-Do **not** begin Flask/backend development until the static v1.0 release has been fully validated.
-
----
-
-## Do Not Modify Without Approval
-
-* PROJECT.md
-* RULES.md
-* Core design system
-* Existing completed functionality
-* Folder structure
-* Localization architecture
-
-Documentation should be updated when project milestones materially change.
-
----
-
-## Development Workflow
-
-For each milestone:
-
-1. Review the current implementation.
-2. Make the smallest necessary change.
-3. Test locally.
-4. Validate affected pages.
-5. Review for regressions.
-6. Commit with a clear message.
-7. Push to GitHub.
-8. Verify deployment.
-9. Update STATUS.md when the milestone is genuinely complete.
-
-Never mark a milestone as completed before it has been tested.
-
----
-
-## Status Legend
-
-* ✅ Completed
-* 🔄 In progress
-* ⬜ Not started
-* ⚠️ Requires review

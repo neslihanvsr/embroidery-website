@@ -353,8 +353,14 @@
     "image": "assets/images/products/original-designs/medusa-3.jpg",
     "caption": "A detailed and original design featuring Medusa, one of the most recognizable figures of mythology. A striking piece for lovers of bold designs."
   },
-  {
+    {
     "id": "gallery-original-designs-009",
+    "productId": "original-designs-009",
+    "image": "assets/images/products/original-designs/lonely-girl-2-2.jpg",
+    "caption": "An original design capturing the relaxed and carefree mood of a summer day."
+  },
+  {
+    "id": "gallery-original-designs-011",
     "productId": "original-designs-011",
     "image": "assets/images/products/original-designs/skeleton-2.jpg",
     "caption": "An original design featuring two skeletons embracing. A distinctive piece for those who enjoy unusual and symbolic designs."
