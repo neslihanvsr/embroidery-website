@@ -6,20 +6,28 @@
 
 /**
  * Fetches JSON data from a given path.
- * @param {string} path - The path to the JSON file.
- * @returns {Promise<any>} A promise that resolves with the JSON data.
+ *
+ * @param {string} path - Path to the JSON file.
+ * @returns {Promise<any>}
  */
 export async function fetchData(path) {
     try {
         const response = await fetch(path);
 
         if (!response.ok) {
-            throw new Error(`HTTP error! status: ${response.status}`);
+            throw new Error(
+                `HTTP error! status: ${response.status}`
+            );
         }
 
         return await response.json();
+
     } catch (error) {
-        console.error(`Error fetching data from ${path}:`, error);
+        console.error(
+            `Error fetching data from ${path}:`,
+            error
+        );
+
         return [];
     }
 }
@@ -33,54 +41,62 @@ let translations = {};
 let currentLanguage = 'en';
 
 
-/**
- * Retrieves the stored language preference from localStorage.
- * Defaults to 'en' if no preference is found.
- *
- * @returns {string} The stored or default language.
- */
+// --------------------------------------------------
+// Get stored language
+// --------------------------------------------------
+
 export function getStoredLanguage() {
     return localStorage.getItem('language') || 'en';
 }
 
 
-/**
- * Retrieves the currently active in-memory language code.
- *
- * @returns {string} The current language code ('en' or 'tr').
- */
+// --------------------------------------------------
+// Get current language
+// --------------------------------------------------
+
 export function getCurrentLanguage() {
     return currentLanguage;
 }
 
 
-/**
- * Sets the language preference in localStorage.
- *
- * @param {string} lang - The language code ('en' or 'tr').
- */
+// --------------------------------------------------
+// Set stored language
+// --------------------------------------------------
+
 export function setStoredLanguage(lang) {
+
+    const validLanguages = ['en', 'tr'];
+
+    if (!validLanguages.includes(lang)) {
+        lang = 'en';
+    }
+
     localStorage.setItem('language', lang);
     currentLanguage = lang;
 }
 
 
-/**
- * Loads translation data for the specified language.
- *
- * If the requested language cannot be loaded,
- * English is used as a fallback.
- *
- * @param {string} lang - The language code ('en' or 'tr').
- * @returns {Promise<void>}
- */
+// --------------------------------------------------
+// Load translations
+// --------------------------------------------------
+
 export async function loadTranslations(lang) {
+
+    const validLanguages = ['en', 'tr'];
+
+    if (!validLanguages.includes(lang)) {
+        lang = 'en';
+    }
+
     try {
-        const response = await fetch(`content/locales/${lang}.json`);
+
+        const response = await fetch(
+            `content/locales/${lang}.json`
+        );
 
         if (!response.ok) {
             throw new Error(
-                `HTTP error! status: ${response.status} for ${lang} translations.`
+                `HTTP error: ${response.status}`
             );
         }
 
@@ -88,26 +104,34 @@ export async function loadTranslations(lang) {
         currentLanguage = lang;
 
     } catch (error) {
+
         console.warn(
-            `Could not load translations for "${lang}". Attempting English fallback.`,
+            `Could not load translations for "${lang}".`,
             error
         );
 
-        // Don't try English again if English itself failed
         if (lang !== 'en') {
-            try {
-                const enResponse = await fetch('content/locales/en.json');
 
-                if (!enResponse.ok) {
+            try {
+
+                const fallbackResponse =
+                    await fetch(
+                        'content/locales/en.json'
+                    );
+
+                if (!fallbackResponse.ok) {
                     throw new Error(
-                        `HTTP error! status: ${enResponse.status} for English translations.`
+                        `HTTP error: ${fallbackResponse.status}`
                     );
                 }
 
-                translations = await enResponse.json();
+                translations =
+                    await fallbackResponse.json();
+
                 currentLanguage = 'en';
 
             } catch (fallbackError) {
+
                 console.error(
                     'Could not load English translations either:',
                     fallbackError
@@ -116,7 +140,9 @@ export async function loadTranslations(lang) {
                 translations = {};
                 currentLanguage = 'en';
             }
+
         } else {
+
             translations = {};
             currentLanguage = 'en';
         }
@@ -126,143 +152,281 @@ export async function loadTranslations(lang) {
 }
 
 
-/**
- * Applies translations to all DOM elements bearing data-i18n attributes.
- */
+// --------------------------------------------------
+// Apply static DOM translations
+// --------------------------------------------------
+
 export function applyTranslations() {
-    if (typeof document === 'undefined') return;
 
-    // 1. Text content
-    document.querySelectorAll('[data-i18n]').forEach(element => {
-        const key = element.getAttribute('data-i18n');
-        if (key) {
-            const translation = getTranslation(key);
-            if (translation) {
-                element.textContent = translation;
-            }
-        }
-    });
+    if (typeof document === 'undefined') {
+        return;
+    }
 
-    // 2. Attribute bindings
-    document.querySelectorAll('[data-i18n-aria-label]').forEach(element => {
-        const key = element.getAttribute('data-i18n-aria-label');
-        if (key) {
-            const translation = getTranslation(key);
-            if (translation) {
-                element.setAttribute('aria-label', translation);
-            }
-        }
-    });
 
-    document.querySelectorAll('[data-i18n-alt]').forEach(element => {
-        const key = element.getAttribute('data-i18n-alt');
-        if (key) {
-            const translation = getTranslation(key);
-            if (translation) {
-                element.setAttribute('alt', translation);
-            }
-        }
-    });
+    // Text content
+    document
+        .querySelectorAll('[data-i18n]')
+        .forEach(element => {
 
-    document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
-        const key = element.getAttribute('data-i18n-placeholder');
-        if (key) {
-            const translation = getTranslation(key);
-            if (translation) {
-                element.setAttribute('placeholder', translation);
-            }
-        }
-    });
+            const key =
+                element.getAttribute('data-i18n');
 
-    document.querySelectorAll('[data-i18n-title]').forEach(element => {
-        const key = element.getAttribute('data-i18n-title');
-        if (key) {
-            const translation = getTranslation(key);
-            if (translation) {
-                element.setAttribute('title', translation);
+            if (!key) {
+                return;
             }
-        }
-    });
 
-    document.querySelectorAll('[data-i18n-content]').forEach(element => {
-        const key = element.getAttribute('data-i18n-content');
-        if (key) {
-            const translation = getTranslation(key);
+            const translation =
+                getTranslation(key);
+
             if (translation) {
-                element.setAttribute('content', translation);
+                element.textContent =
+                    translation;
             }
-        }
-    });
+        });
+
+
+    // aria-label
+    document
+        .querySelectorAll('[data-i18n-aria-label]')
+        .forEach(element => {
+
+            const key =
+                element.getAttribute(
+                    'data-i18n-aria-label'
+                );
+
+            if (!key) {
+                return;
+            }
+
+            const translation =
+                getTranslation(key);
+
+            if (translation) {
+
+                element.setAttribute(
+                    'aria-label',
+                    translation
+                );
+            }
+        });
+
+
+    // alt
+    document
+        .querySelectorAll('[data-i18n-alt]')
+        .forEach(element => {
+
+            const key =
+                element.getAttribute(
+                    'data-i18n-alt'
+                );
+
+            if (!key) {
+                return;
+            }
+
+            const translation =
+                getTranslation(key);
+
+            if (translation) {
+
+                element.setAttribute(
+                    'alt',
+                    translation
+                );
+            }
+        });
+
+
+    // placeholder
+    document
+        .querySelectorAll('[data-i18n-placeholder]')
+        .forEach(element => {
+
+            const key =
+                element.getAttribute(
+                    'data-i18n-placeholder'
+                );
+
+            if (!key) {
+                return;
+            }
+
+            const translation =
+                getTranslation(key);
+
+            if (translation) {
+
+                element.setAttribute(
+                    'placeholder',
+                    translation
+                );
+            }
+        });
+
+
+    // title
+    document
+        .querySelectorAll('[data-i18n-title]')
+        .forEach(element => {
+
+            const key =
+                element.getAttribute(
+                    'data-i18n-title'
+                );
+
+            if (!key) {
+                return;
+            }
+
+            const translation =
+                getTranslation(key);
+
+            if (translation) {
+
+                element.setAttribute(
+                    'title',
+                    translation
+                );
+            }
+        });
+
+
+    // content
+    document
+        .querySelectorAll('[data-i18n-content]')
+        .forEach(element => {
+
+            const key =
+                element.getAttribute(
+                    'data-i18n-content'
+                );
+
+            if (!key) {
+                return;
+            }
+
+            const translation =
+                getTranslation(key);
+
+            if (translation) {
+
+                element.setAttribute(
+                    'content',
+                    translation
+                );
+            }
+        });
 }
 
 
-/**
- * Changes the active language, loads translation data, updates the <html> lang
- * attribute, and dispatches a 'languageChanged' custom event.
- *
- * @param {string} lang - The language code ('en' or 'tr').
- * @returns {Promise<void>}
- */
+// --------------------------------------------------
+// Change language
+// --------------------------------------------------
+
 export async function changeLanguage(lang) {
+
     setStoredLanguage(lang);
+
     await loadTranslations(lang);
+
     if (document.documentElement) {
-        document.documentElement.lang = lang;
+
+        document.documentElement.lang =
+            currentLanguage;
     }
+
     applyTranslations();
+
     document.dispatchEvent(
-        new CustomEvent('languageChanged', {
-            detail: { language: lang }
-        })
+        new CustomEvent(
+            'languageChanged',
+            {
+                detail: {
+                    language: currentLanguage
+                }
+            }
+        )
     );
 }
 
 
-/**
- * Retrieves a translated string for a given key.
- *
- * Example:
- * getTranslation('navbar.home', 'Home')
- *
- * @param {string} key - Dot-separated translation key.
- * @param {string} fallbackText - Text to use if the key does not exist.
- * @returns {string}
- */
-export function getTranslation(key, fallbackText = '') {
+// --------------------------------------------------
+// Get translation
+// --------------------------------------------------
+
+export function getTranslation(
+    key,
+    fallbackText = ''
+) {
+
     let value = translations;
 
-    const parts = key.split('.');
+    const parts =
+        key.split('.');
 
     for (const part of parts) {
+
         if (
             value &&
             typeof value === 'object' &&
-            Object.prototype.hasOwnProperty.call(value, part)
+            Object.prototype.hasOwnProperty.call(
+                value,
+                part
+            )
         ) {
+
             value = value[part];
+
         } else {
+
             return fallbackText;
         }
     }
 
-    return typeof value === 'string' ? value : fallbackText;
+    return typeof value === 'string'
+        ? value
+        : fallbackText;
 }
 
 
-// Initialize language from localStorage
-currentLanguage = getStoredLanguage();
+// --------------------------------------------------
+// Initialize language
+// --------------------------------------------------
 
-// Automatically listen for language changes and apply translations to DOM
+currentLanguage =
+    getStoredLanguage();
+
+
+// --------------------------------------------------
+// Automatically apply static translations
+// --------------------------------------------------
+
 if (typeof document !== 'undefined') {
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', () => {
-            applyTranslations();
-        });
+
+    if (
+        document.readyState ===
+        'loading'
+    ) {
+
+        document.addEventListener(
+            'DOMContentLoaded',
+            () => {
+                applyTranslations();
+            }
+        );
+
     } else {
+
         applyTranslations();
     }
 
-    document.addEventListener('languageChanged', () => {
-        applyTranslations();
-    });
+
+    document.addEventListener(
+        'languageChanged',
+        () => {
+            applyTranslations();
+        }
+    );
 }
